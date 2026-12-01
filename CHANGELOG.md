@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.1](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/compare/v1.18.0...v1.18.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* send --telemetry-project data to the configured universe domain ([#1040](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/issues/1040)) ([92d0289](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/commit/92d02899bdbfceb56e4f546c4f8cf28c28d8a5c4))
+
 ## [1.18.0](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/compare/v1.17.2...v1.18.0) (2026-11-17)
 
 
