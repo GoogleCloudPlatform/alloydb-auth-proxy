@@ -82,6 +82,14 @@ Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.18.
 </details>
 
 <details>
+<summary>Homebrew (macOS/Linux)</summary>
+
+```sh
+brew install alloydb-auth-proxy
+```
+</details>
+
+<details>
 <summary>Container image</summary>
 
 ```sh
