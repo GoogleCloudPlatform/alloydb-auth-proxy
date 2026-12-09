@@ -450,10 +450,15 @@ var (
 	// Instance URI is in the format:
 	// 'projects/<PROJECT>/locations/<REGION>/clusters/<CLUSTER>/instances/<INSTANCE>'
 	// Additionally, we have to support legacy "domain-scoped" projects (e.g. "google.com:PROJECT")
-	instURIRegex = regexp.MustCompile(`^projects/([^/:]+(?::[^/:]+)?)/locations/([^/]+)/clusters/([^/]+)/instances/([^/]+)$`)
+	instURIRegex = regexp.MustCompile(
+		`^projects/((?:[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*:)?[a-zA-Z0-9_-]+)/locations/([a-zA-Z0-9_-]+)/clusters/([a-zA-Z0-9_-]+)/instances/([a-zA-Z0-9_-]+)$`,
+	)
 	// unixRegex is the expected format for a Unix socket
-	// e.g. project.region.cluster.instance
-	unixRegex = regexp.MustCompile(`^([^/:]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)$`)
+	// e.g. project.region.cluster.instance (or google.com_project.region.cluster.instance
+	// for legacy domain-scoped projects, where "_" stands in for ":").
+	unixRegex = regexp.MustCompile(
+		`^((?:[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*_)?[a-zA-Z0-9-]+)\.([a-zA-Z0-9_-]+)\.([a-zA-Z0-9_-]+)\.([a-zA-Z0-9_-]+)$`,
+	)
 	// domainNameRegex matches a well-formed domain name in accordance with
 	// RFC 1035, RFC 1123 and RFC 2181. A trailing dot is permitted.
 	domainNameRegex = regexp.MustCompile(

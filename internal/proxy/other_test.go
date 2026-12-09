@@ -164,6 +164,51 @@ func TestToFullURI(t *testing.T) {
 			in:      "projects/myproj/locations/reg/clusters/clust/instances/inst",
 			wantErr: true,
 		},
+		{
+			desc:    "slash in project",
+			in:      "a/b.reg.clust.inst",
+			wantErr: true,
+		},
+		{
+			desc:    "colon in project",
+			in:      "proj:bad.reg.clust.inst",
+			wantErr: true,
+		},
+		{
+			desc:    "extra dot segment",
+			in:      "extra.myproj.reg.clust.inst",
+			wantErr: true,
+		},
+		{
+			desc:    "leading dot",
+			in:      ".myproj.reg.clust.inst",
+			wantErr: true,
+		},
+		{
+			desc:    "multiple underscores",
+			in:      "a_b_c.reg.clust.inst",
+			wantErr: true,
+		},
+		{
+			desc:    "leading underscore",
+			in:      "_myproj.reg.clust.inst",
+			wantErr: true,
+		},
+		{
+			desc:    "trailing underscore",
+			in:      "myproj_.reg.clust.inst",
+			wantErr: true,
+		},
+		{
+			desc:    "query string injection",
+			in:      "myproj.reg.clust.inst?foo=bar",
+			wantErr: true,
+		},
+		{
+			desc:    "fragment injection",
+			in:      "myproj.reg.clust.inst#frag",
+			wantErr: true,
+		},
 	}
 
 	for _, tc := range tcs {
@@ -255,6 +300,51 @@ func TestParseInstanceURI(t *testing.T) {
 		{
 			desc:    "empty project",
 			in:      "projects//locations/us-central1/clusters/my-cluster/instances/my-instance",
+			wantErr: true,
+		},
+		{
+			desc:    "empty location",
+			in:      "projects/my-project/locations//clusters/my-cluster/instances/my-instance",
+			wantErr: true,
+		},
+		{
+			desc:    "empty cluster",
+			in:      "projects/my-project/locations/us-central1/clusters//instances/my-instance",
+			wantErr: true,
+		},
+		{
+			desc:    "leading colon in project",
+			in:      "projects/:my-project/locations/us-central1/clusters/my-cluster/instances/my-instance",
+			wantErr: true,
+		},
+		{
+			desc:    "trailing colon in project",
+			in:      "projects/google.com:/locations/us-central1/clusters/my-cluster/instances/my-instance",
+			wantErr: true,
+		},
+		{
+			desc:    "path traversal in instance",
+			in:      "projects/my-project/locations/us-central1/clusters/my-cluster/instances/..",
+			wantErr: true,
+		},
+		{
+			desc:    "query string in instance",
+			in:      "projects/my-project/locations/us-central1/clusters/my-cluster/instances/my-instance?alt=json",
+			wantErr: true,
+		},
+		{
+			desc:    "fragment in instance",
+			in:      "projects/my-project/locations/us-central1/clusters/my-cluster/instances/my-instance#frag",
+			wantErr: true,
+		},
+		{
+			desc:    "percent encoding in instance",
+			in:      "projects/my-project/locations/us-central1/clusters/my-cluster/instances/my%2Finstance",
+			wantErr: true,
+		},
+		{
+			desc:    "whitespace in project",
+			in:      "projects/my project/locations/us-central1/clusters/my-cluster/instances/my-instance",
 			wantErr: true,
 		},
 		{
