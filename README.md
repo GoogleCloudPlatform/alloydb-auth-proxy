@@ -11,6 +11,7 @@
 The AlloyDB Auth Proxy is the recommended way to connect to AlloyDB. It provides:
 
 - **Secure connections** — TLS 1.3 encryption and identity verification, independent of the database protocol
+- **Post-quantum key exchange** — hybrid ML-KEM key exchange by default (see [Post-quantum cryptography](#post-quantum-cryptography))
 - **IAM-based authorization** — controls who can connect to your AlloyDB instances using Google Cloud IAM
 - **No certificate management** — no SSL certificates, firewall rules, or IP allowlisting required
 - **IAM database authentication** — optional support for automatic IAM DB authentication
@@ -200,6 +201,7 @@ psql "host=127.0.0.1 port=5432 user=DB_USER dbname=DB_NAME"
   - [Config file](#config-file)
   - [Environment variables](#environment-variables)
 - [Running behind a SOCKS5 proxy](#running-behind-a-socks5-proxy)
+- [Post-quantum cryptography](#post-quantum-cryptography)
 - [Observability](#observability)
   - [Health checks](#health-checks)
   - [Prometheus metrics](#prometheus-metrics)
@@ -606,6 +608,21 @@ HTTPS_PROXY=socks5://localhost:8000 \
 `ALL_PROXY` routes TCP traffic to AlloyDB (supports `socks5` and `socks5h`).
 Use `socks5h` to route DNS lookups through the proxy. `HTTPS_PROXY` routes
 HTTP(S) traffic to the AlloyDB Admin API (optional).
+
+---
+
+## Post-quantum cryptography
+
+The proxy negotiates the hybrid post-quantum key exchange `X25519MLKEM768`
+automatically, protecting database traffic against "harvest now, decrypt
+later" attacks. Release binaries and container images need no flags or
+configuration. If you build the proxy from source, use Go 1.24 or later.
+
+The connection between your application and the local proxy (for example,
+`127.0.0.1:5432` or a Unix socket) is not covered by this. Keep the proxy on
+the same host or in the same pod as your application.
+
+To opt out, set `GODEBUG=tlsmlkem=0` in the proxy's environment.
 
 ---
 
