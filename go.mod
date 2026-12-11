@@ -17,7 +17,7 @@ require (
 	go.opentelemetry.io/otel v1.48.0
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/sys v0.51.0
-	google.golang.org/api v0.317.0
+	google.golang.org/api v0.318.0
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
 )
 
