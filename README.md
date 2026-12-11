@@ -195,6 +195,7 @@ psql "host=127.0.0.1 port=5432 user=DB_USER dbname=DB_NAME"
   - [Custom address and port](#custom-address-and-port)
   - [Public IP](#public-ip)
   - [Write endpoints (DNS)](#write-endpoints-dns)
+    - [Migrating to `--allowed-dns-targets`](#migrating-to---allowed-dns-targets)
   - [Auto IAM Authentication](#auto-iam-authentication)
   - [Per-instance configuration](#per-instance-configuration)
   - [Unix sockets](#unix-sockets)
@@ -517,6 +518,32 @@ cluster. The proxy re-checks the TXT record every 30 seconds; when it points to
 a different instance (for example, after a switchover or failover), the proxy
 closes existing connections to the old instance so clients reconnect to the new
 primary.
+
+#### Migrating to `--allowed-dns-targets`
+
+Earlier versions of the proxy accepted DNS names without this flag. Now the
+proxy exits at startup when it's given a DNS name without `--allowed-dns-targets`:
+
+```
+Error: DNS name "my-endpoint.global.alloydb-psa.goog" requires --allowed-dns-targets
+```
+
+To migrate, look up the project number of the cluster's project:
+
+```sh
+gcloud projects describe PROJECT_ID --format='value(projectNumber)'
+```
+
+Then add the cluster URI, using that number, to the existing command:
+
+```sh
+./alloydb-auth-proxy \
+    --allowed-dns-targets=projects/123456789/locations/us-central1/clusters/my-cluster \
+    my-endpoint.global.alloydb-psa.goog
+```
+
+A target that uses the project ID (e.g., `projects/my-project/...`) won't match
+the TXT record, and connections through the DNS name will fail.
 
 ### Auto IAM Authentication
 
