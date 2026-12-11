@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.19.0](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/compare/v1.18.0...v1.19.0) (2026-12-11)
+
+
+### Features
+
+* add --allowed-dns-targets flag ([#1047](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/issues/1047)) ([a68e14e](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/commit/a68e14e3044a6d7cb6cad810ad0f1341744f800d))
+
+
+### Bug Fixes
+
+* Make the regex for instance URI more strict. ([#1038](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/issues/1038)) ([96383ca](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/commit/96383cada512b03dfb96d221d6d3b05e067f82a0))
+* send --telemetry-project data to the configured universe domain ([#1040](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/issues/1040)) ([92d0289](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/commit/92d02899bdbfceb56e4f546c4f8cf28c28d8a5c4))
+
 ## [1.18.0](https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/compare/v1.17.2...v1.18.0) (2026-11-17)
 
 
