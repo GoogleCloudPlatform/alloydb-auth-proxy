@@ -247,6 +247,11 @@ type Config struct {
 	// improve performance and identify client connectivity problems. Presently,
 	// these metrics aren't public, but will be made public in the future.
 	DisableBuiltInTelemetry bool
+
+	// AllowedDNSTargets are the projects, clusters, and instances that a DNS
+	// name (e.g., an AlloyDB write endpoint) may resolve to. Setting this
+	// field enables DNS names in place of instance URIs.
+	AllowedDNSTargets []string
 }
 
 // dialOptions interprets appropriate dial options for a particular instance
@@ -370,8 +375,10 @@ func (c *Config) AutoIAMAuthNEnabled() bool {
 // values for use by alloydbconn.NewClient()
 func (c *Config) DialerOptions(l alloydb.Logger) ([]alloydbconn.Option, error) {
 	opts := []alloydbconn.Option{
-		alloydbconn.WithDNSResolver(),
 		alloydbconn.WithUserAgent(c.UserAgent),
+	}
+	if len(c.AllowedDNSTargets) > 0 {
+		opts = append(opts, alloydbconn.WithDNSAllowedTargets(c.AllowedDNSTargets...))
 	}
 	co, err := credentialsOpt(*c, l)
 	if err != nil {

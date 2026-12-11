@@ -174,9 +174,14 @@ Starting the Proxy
           projects/PROJECT/locations/REGION/clusters/CLUSTER/instances/INSTANCE
 
   You may also start the proxy with an AlloyDB write endpoint DNS name (when
-  running within the cluster's VPC network):
+  running within the cluster's VPC network). The --allowed-dns-targets flag
+  is required and limits which instances the DNS name may resolve to. Each
+  target is an instance, cluster, or project URI and must use the project
+  number, as write endpoint TXT records do:
 
-      ./alloydb-auth-proxy my-endpoint.global.alloydb-psa.goog
+      ./alloydb-auth-proxy \
+          --allowed-dns-targets=projects/PROJECT_NUMBER/locations/REGION/clusters/CLUSTER \
+          my-endpoint.global.alloydb-psa.goog
 
   When configured with a DNS name, the proxy checks the DNS TXT record every 30
   seconds and closes existing connections to the old instance when the target
@@ -713,6 +718,11 @@ CPU may be throttled and a background refresh cannot run reliably
 	localFlags.BoolVar(&c.conf.DisableBuiltInTelemetry,
 		"disable-built-in-telemetry", false,
 		"Disables the internal metric reporter")
+	localFlags.StringSliceVar(&c.conf.AllowedDNSTargets, "allowed-dns-targets", nil,
+		`Comma separated list of instance, cluster, or project URIs that a DNS
+name (e.g., an AlloyDB write endpoint) may resolve to. Required to
+connect with a DNS name. Write endpoint TXT records use the project
+number, so targets must too.`)
 
 	// Global and per instance flags
 	localFlags.StringVarP(&c.conf.Addr, "address", "a", "127.0.0.1",
@@ -972,6 +982,11 @@ func parseConfig(cmd *Command, conf *proxy.Config, args []string) error {
 		_, _, _, _, err := proxy.ParseInstanceURI(res[0])
 		if err != nil && !proxy.IsValidDomain(res[0]) {
 			return newBadCommandError(fmt.Sprintf("could not parse instance uri: %q", res[0]))
+		}
+		if err != nil && len(conf.AllowedDNSTargets) == 0 {
+			return newBadCommandError(fmt.Sprintf(
+				"DNS name %q requires --allowed-dns-targets", res[0],
+			))
 		}
 		ic := proxy.InstanceConnConfig{Name: res[0]}
 		// If there are query params, update instance config.

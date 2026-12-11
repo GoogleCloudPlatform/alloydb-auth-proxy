@@ -159,17 +159,41 @@ func TestNewCommandArguments(t *testing.T) {
 		},
 		{
 			desc: "with a DNS write endpoint",
-			args: []string{"ep.global.alloydb-psa.goog"},
+			args: []string{
+				"--allowed-dns-targets", "projects/123456789",
+				"ep.global.alloydb-psa.goog",
+			},
 			want: withDefaults(&proxy.Config{
-				Addr:      "127.0.0.1",
+				Addr:              "127.0.0.1",
+				AllowedDNSTargets: []string{"projects/123456789"},
+				Instances:         []proxy.InstanceConnConfig{{Name: "ep.global.alloydb-psa.goog"}},
+			}),
+		},
+		{
+			desc: "with multiple allowed DNS targets",
+			args: []string{
+				"--allowed-dns-targets",
+				"projects/123456789/locations/region/clusters/clust,projects/987654321",
+				"ep.global.alloydb-psa.goog",
+			},
+			want: withDefaults(&proxy.Config{
+				Addr: "127.0.0.1",
+				AllowedDNSTargets: []string{
+					"projects/123456789/locations/region/clusters/clust",
+					"projects/987654321",
+				},
 				Instances: []proxy.InstanceConnConfig{{Name: "ep.global.alloydb-psa.goog"}},
 			}),
 		},
 		{
 			desc: "with a DNS write endpoint and query params",
-			args: []string{"ep.global.alloydb-psa.goog?auto-iam-authn=true&port=6000"},
+			args: []string{
+				"--allowed-dns-targets", "projects/123456789",
+				"ep.global.alloydb-psa.goog?auto-iam-authn=true&port=6000",
+			},
 			want: withDefaults(&proxy.Config{
-				Addr: "127.0.0.1",
+				Addr:              "127.0.0.1",
+				AllowedDNSTargets: []string{"projects/123456789"},
 				Instances: []proxy.InstanceConnConfig{{
 					Name:         "ep.global.alloydb-psa.goog",
 					AutoIAMAuthN: pointer(true),
@@ -1013,6 +1037,10 @@ func TestNewCommandWithErrors(t *testing.T) {
 		{
 			desc: "when the instance uri is bogus",
 			args: []string{"projects/proj/locations/region/clusters/clust/"},
+		},
+		{
+			desc: "when a DNS name is used without allowed DNS targets",
+			args: []string{"ep.global.alloydb-psa.goog"},
 		},
 		{
 			desc: "when the query string is bogus",

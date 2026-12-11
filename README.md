@@ -497,11 +497,20 @@ projects/PROJECT/locations/REGION/clusters/CLUSTER/instances/INSTANCE
 ### Write endpoints (DNS)
 
 Pass an AlloyDB write endpoint DNS name (whose TXT record holds the target
-instance URI) instead of an instance URI:
+instance URI) instead of an instance URI. The `--allowed-dns-targets` flag is
+required and limits which instances the DNS name may resolve to, guarding
+against a tampered or misconfigured TXT record:
 
 ```sh
-./alloydb-auth-proxy my-endpoint.global.alloydb-psa.goog
+./alloydb-auth-proxy \
+    --allowed-dns-targets=projects/PROJECT_NUMBER/locations/REGION/clusters/CLUSTER \
+    my-endpoint.global.alloydb-psa.goog
 ```
+
+Each target is a comma-separated instance URI, cluster URI
+(`projects/PROJECT_NUMBER/locations/REGION/clusters/CLUSTER`), or project URI
+(`projects/PROJECT_NUMBER`). Write endpoint TXT records name the project by its
+number, not its ID, so targets must use the project number too.
 
 Write endpoint DNS names only resolve from within the VPC network of the
 cluster. The proxy re-checks the TXT record every 30 seconds; when it points to
@@ -715,6 +724,7 @@ rendered docs in [docs/cmd](docs/cmd).
 | `-t, --token` | | OAuth2 Bearer token |
 | `--login-token` | | Separate token for IAM database authentication login |
 | `--public-ip` | false | Connect via public IP |
+| `--allowed-dns-targets` | | Instance, cluster, or project URIs a DNS name may resolve to; required for write endpoints |
 | `--psc` | false | Connect via Private Service Connect; falls back to the automatic PSC DNS name if the manual one is unreachable |
 | `-u, --unix-socket` | | Directory for Unix socket listeners |
 | `--unix-socket-mode` | `0700` | File permissions (octal) for Unix sockets and directories |

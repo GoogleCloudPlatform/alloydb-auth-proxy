@@ -109,6 +109,7 @@ jobs:
           ALLOYDB_IAM_USER: '${{ steps.secrets.outputs.ALLOYDB_IAM_USER }}'
           ALLOYDB_PSC_INSTANCE_URI: '${{ steps.secrets.outputs.ALLOYDB_PSC_INSTANCE_URI }}'
           ALLOYDB_PSA_WRITE_ENDPOINT: '${{ steps.secrets.outputs.ALLOYDB_PSA_WRITE_ENDPOINT }}'
+          ALLOYDB_PSA_WRITE_ENDPOINT_TARGET: '${{ steps.secrets.outputs.ALLOYDB_INSTANCE_URI }}'
         # specifying bash shell ensures a failure in a piped process isn't lost by using `set -eo pipefail`
         shell: bash
         run: |
