@@ -64,9 +64,14 @@ Starting the Proxy
           projects/PROJECT/locations/REGION/clusters/CLUSTER/instances/INSTANCE
 
   You may also start the proxy with an AlloyDB write endpoint DNS name (when
-  running within the cluster's VPC network):
+  running within the cluster's VPC network). The --allowed-dns-targets flag
+  is required and limits which instances the DNS name may resolve to. Each
+  target is an instance, cluster, or project URI and must use the project
+  number, as write endpoint TXT records do:
 
-      ./alloydb-auth-proxy my-endpoint.global.alloydb-psa.goog
+      ./alloydb-auth-proxy \
+          --allowed-dns-targets=projects/PROJECT_NUMBER/locations/REGION/clusters/CLUSTER \
+          my-endpoint.global.alloydb-psa.goog
 
   When configured with a DNS name, the proxy checks the DNS TXT record every 30
   seconds and closes existing connections to the old instance when the target
@@ -307,6 +312,10 @@ alloydb-auth-proxy instance_uri... [flags]
 ```
   -a, --address string                            (*) Address on which to bind AlloyDB instance listeners. (default "127.0.0.1")
       --admin-port string                         Port for localhost-only admin server (default "9091")
+      --allowed-dns-targets strings               Comma separated list of instance, cluster, or project URIs that a DNS
+                                                  name (e.g., an AlloyDB write endpoint) may resolve to. Required to
+                                                  connect with a DNS name. Write endpoint TXT records use the project
+                                                  number, so targets must too.
       --alloydbadmin-api-endpoint string          When set, the proxy uses this host as the base API path.
   -i, --auto-iam-authn[=true|false]               (*) Enables Automatic IAM Authentication for all instances
       --config-file string                        Path to a TOML file containing configuration options.

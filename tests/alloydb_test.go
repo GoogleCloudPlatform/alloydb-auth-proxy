@@ -42,6 +42,12 @@ projects/<PROJECT>/locations/<REGION>/clusters/<CLUSTER>/instances/<INSTANCE>`,
 		os.Getenv("ALLOYDB_PSA_WRITE_ENDPOINT"),
 		"AlloyDB write endpoint DNS name, e.g. <ENDPOINT>.global.alloydb-psa.goog",
 	)
+	alloydbWriteEndpointTarget = flag.String(
+		"alloydb_write_endpoint_target",
+		os.Getenv("ALLOYDB_PSA_WRITE_ENDPOINT_TARGET"),
+		`Allowed target for the write endpoint, e.g.,
+projects/<PROJECT_NUMBER>/locations/<REGION>/clusters/<CLUSTER>`,
+	)
 	alloydbUser = flag.String(
 		"alloydb_user",
 		os.Getenv("ALLOYDB_USER"),
@@ -272,6 +278,9 @@ func TestPostgresWriteEndpoint(t *testing.T) {
 	if *alloydbWriteEndpoint == "" {
 		t.Fatal("'alloydb_write_endpoint' not set")
 	}
+	if *alloydbWriteEndpointTarget == "" {
+		t.Fatal("'alloydb_write_endpoint_target' not set")
+	}
 
 	dsn := fmt.Sprintf(
 		"host=127.0.0.1 port=10009 user=%v password=%v database=%v sslmode=disable",
@@ -279,6 +288,7 @@ func TestPostgresWriteEndpoint(t *testing.T) {
 	)
 	proxyConnTest(t, []string{
 		*alloydbWriteEndpoint, "--port=10009",
+		"--allowed-dns-targets", *alloydbWriteEndpointTarget,
 		"--disable-built-in-telemetry",
 	}, "pgx", dsn)
 }
