@@ -48,7 +48,7 @@ Pick your platform below, or see [all installation options](#installation).
 <summary>Linux (amd64)</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.linux.amd64" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -58,7 +58,7 @@ chmod +x alloydb-auth-proxy
 <summary>Mac (Apple Silicon)</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.darwin.arm64" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -68,7 +68,7 @@ chmod +x alloydb-auth-proxy
 <summary>Mac (Intel)</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.darwin.amd64" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -78,7 +78,7 @@ chmod +x alloydb-auth-proxy
 <summary>Windows (x64)</summary>
 
 ```powershell
-Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0/alloydb-auth-proxy-x64.exe" -OutFile "alloydb-auth-proxy.exe"
+Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0/alloydb-auth-proxy-x64.exe" -OutFile "alloydb-auth-proxy.exe"
 ```
 </details>
 
@@ -94,7 +94,7 @@ brew install alloydb-auth-proxy
 <summary>Container image</summary>
 
 ```sh
-docker pull gcr.io/alloydb-connectors/alloydb-auth-proxy:1.18.0
+docker pull gcr.io/alloydb-connectors/alloydb-auth-proxy:1.19.0
 ```
 </details>
 <!-- {x-release-please-end} -->
@@ -156,9 +156,9 @@ projects/PROJECT/locations/REGION/clusters/CLUSTER/instances/INSTANCE
 docker run --rm \
   -v "$HOME/.config/gcloud:/gcloud" \
   -e GOOGLE_APPLICATION_CREDENTIALS=/gcloud/application_default_credentials.json \
-  -p 1.18.0.1:5432:5432 \
-  gcr.io/alloydb-connectors/alloydb-auth-proxy:1.18.0 \
-  --address 1.18.0.0 \
+  -p 1.19.0.1:5432:5432 \
+  gcr.io/alloydb-connectors/alloydb-auth-proxy:1.19.0 \
+  --address 1.19.0.0 \
   projects/PROJECT/locations/REGION/clusters/CLUSTER/instances/INSTANCE
 ```
 </details>
@@ -227,7 +227,7 @@ Download the latest binary for your OS and architecture from
 <summary>Linux amd64</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.linux.amd64" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -237,7 +237,7 @@ chmod +x alloydb-auth-proxy
 <summary>Linux 386</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.linux.386" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -247,7 +247,7 @@ chmod +x alloydb-auth-proxy
 <summary>Linux arm64</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.linux.arm64" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -257,7 +257,7 @@ chmod +x alloydb-auth-proxy
 <summary>Mac (Intel)</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.darwin.amd64" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -267,7 +267,7 @@ chmod +x alloydb-auth-proxy
 <summary>Mac (Apple Silicon)</summary>
 
 ```sh
-URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0"
+URL="https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0"
 wget "$URL/alloydb-auth-proxy.darwin.arm64" -O alloydb-auth-proxy
 chmod +x alloydb-auth-proxy
 ```
@@ -277,7 +277,7 @@ chmod +x alloydb-auth-proxy
 <summary>Windows x64</summary>
 
 ```powershell
-Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0/alloydb-auth-proxy-x64.exe" -OutFile "alloydb-auth-proxy.exe"
+Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0/alloydb-auth-proxy-x64.exe" -OutFile "alloydb-auth-proxy.exe"
 ```
 </details>
 
@@ -285,7 +285,7 @@ Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.18.
 <summary>Windows x86</summary>
 
 ```powershell
-Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.18.0/alloydb-auth-proxy-x86.exe" -OutFile "alloydb-auth-proxy.exe"
+Invoke-WebRequest -Uri "https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0/alloydb-auth-proxy-x86.exe" -OutFile "alloydb-auth-proxy.exe"
 ```
 </details>
 <!-- {x-release-please-end} -->
@@ -319,7 +319,7 @@ also tagged `deprecated-public-image-<digest>`.
 <!-- {x-release-please-start-version} -->
 ```sh
 # Pull a specific version (recommended over :latest)
-docker pull gcr.io/alloydb-connectors/alloydb-auth-proxy:1.18.0
+docker pull gcr.io/alloydb-connectors/alloydb-auth-proxy:1.19.0
 ```
 <!-- {x-release-please-end} -->
 
