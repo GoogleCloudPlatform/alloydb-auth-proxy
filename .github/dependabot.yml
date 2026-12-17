@@ -1,0 +1,79 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: deps
+    # Dependabot labels PRs with "dependencies" and "go" by default. The label
+    # syncer prunes labels missing from labels.yml, so only use one it knows.
+    labels:
+      - dependencies
+    groups:
+      non-major:
+        patterns: ["*"]
+        update-types: [minor, patch]
+        # Keep go-fuse updates in their own PR. Ungrouped dependencies get one
+        # PR each.
+        exclude-patterns:
+          - github.com/hanwen/go-fuse/v2
+
+  - package-ecosystem: gomod
+    directory: /examples/go
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: deps
+    labels:
+      - dependencies
+    groups:
+      samples:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: deps
+    labels:
+      - dependencies
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    # Covers both Dockerfile and Dockerfile.alpine.
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: deps
+    labels:
+      - dependencies
+    groups:
+      container-images:
+        patterns: ["*"]
