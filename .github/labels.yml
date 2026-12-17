@@ -35,6 +35,9 @@
 - name: 'type: question'
   color: c5def5
   description: Request for information or clarification.
+- name: dependencies
+  color: 0366d6
+  description: Pull requests that update a dependency.
 
 - name: 'priority: p0'
   color: b60205
