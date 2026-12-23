@@ -1,0 +1,7 @@
+// Dependency updates are handled by Dependabot (see .github/dependabot.yml).
+// forking-renovate is enabled at the GoogleCloudPlatform org level and falls
+// back to its default config when a repository has none, so keep this file to
+// turn it off here.
+{
+  enabled: false,
+}
