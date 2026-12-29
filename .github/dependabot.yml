@@ -17,9 +17,9 @@ updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
-      default-days: 7
+      default-days: 0 # zizmor: ignore[dependabot-cooldown]
     commit-message:
       prefix: deps
     # Dependabot labels PRs with "dependencies" and "go" by default. The label
@@ -38,9 +38,9 @@ updates:
   - package-ecosystem: gomod
     directory: /examples/go
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
-      default-days: 7
+      default-days: 0 # zizmor: ignore[dependabot-cooldown]
     commit-message:
       prefix: deps
     labels:
@@ -52,9 +52,9 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
-      default-days: 7
+      default-days: 0 # zizmor: ignore[dependabot-cooldown]
     commit-message:
       prefix: deps
     labels:
@@ -67,9 +67,9 @@ updates:
     # Covers both Dockerfile and Dockerfile.alpine.
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
-      default-days: 7
+      default-days: 0 # zizmor: ignore[dependabot-cooldown]
     commit-message:
       prefix: deps
     labels:
